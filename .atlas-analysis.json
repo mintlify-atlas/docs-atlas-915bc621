@@ -1,0 +1,111 @@
+{
+  "projectType": "saas",
+  "projectName": "Metaculus",
+  "projectDescription": "A forecasting platform for making and tracking predictions on future events.",
+  "theme": "palm",
+  "primaryColor": "#949c9f",
+  "lightColor": "#2c3444",
+  "darkColor": "#c7c8cc",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/questions",
+              "features/forecasting",
+              "features/scoring",
+              "features/tournaments",
+              "features/projects",
+              "features/leaderboards"
+            ]
+          },
+          {
+            "group": "User Guides",
+            "pages": [
+              "guides/making-predictions",
+              "guides/question-types",
+              "guides/aggregation-methods",
+              "guides/track-record",
+              "guides/notifications"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/scoring-algorithms",
+              "advanced/aggregation-explorer",
+              "advanced/calibration",
+              "advanced/bots"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api/overview",
+              "api/authentication",
+              "api/rate-limits"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/questions",
+              "api/posts",
+              "api/forecasts",
+              "api/projects",
+              "api/users",
+              "api/comments",
+              "api/leaderboards",
+              "api/scores"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "api/examples/making-forecasts",
+              "api/examples/fetching-questions",
+              "api/examples/continuous-cdf"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Question creation and forecasting",
+    "Multiple question types (binary, numeric, date, multiple choice)",
+    "Scoring algorithms (Peer, Baseline, Spot)",
+    "Tournaments and projects",
+    "Leaderboards and rankings",
+    "Aggregation methods",
+    "User profiles and track records",
+    "Comments and discussions",
+    "REST API with authentication"
+  ],
+  "publicApiSurface": [
+    "GET /api/questions/",
+    "POST /api/questions/{id}/forecasts/",
+    "GET /api/posts/",
+    "GET /api/projects/",
+    "GET /api/users/{id}/",
+    "GET /api/leaderboards/",
+    "GET /api/comments/",
+    "POST /api/auth/login/",
+    "POST /api/auth/signup/"
+  ]
+}
