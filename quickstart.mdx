@@ -1,80 +1,325 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get started with Metaculus and make your first forecast in minutes"
 ---
 
-## Get started in three steps
+## Welcome to Metaculus
 
-Get your documentation site running locally and make your first customization.
+Metaculus is a platform for making and tracking predictions on future events. Whether you're interested in technology, politics, science, or economics, you can test your forecasting skills, learn from others, and improve your ability to reason about the future.
 
-### Step 1: Set up your local environment
+This guide will walk you through creating an account, finding questions, making your first binary prediction, and viewing your forecast history.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+<Steps>
+  <Step title="Create your account">
+    Visit [metaculus.com](https://metaculus.com) and click **Sign Up** in the top right corner.
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    <Note>
+      You can also sign up using Google or other social authentication providers for faster access.
+    </Note>
+
+    ### Fill in your details
+
+    1. Choose a unique **username** that will be visible to other forecasters
+    2. Enter your **email address**
+    3. Create a secure **password**
+    4. Optionally, opt in to the newsletter for forecasting insights
+
+    ```json Example signup request
+    {
+      "username": "forecaster_nova",
+      "email": "nova@example.com",
+      "password": "SecurePassword123!",
+      "newsletter_optin": true
+    }
+    ```
+
+    After submitting, you'll receive a confirmation email. Click the activation link to verify your account (if email verification is enabled), or you'll be logged in immediately and can start forecasting right away.
+
+    <Tip>
+      Choose a username you're comfortable with—it will be associated with your public forecasts and comments.
+    </Tip>
+  </Step>
+
+  <Step title="Browse questions">
+    Once logged in, explore the questions available for forecasting.
+
+    ### Find questions to forecast on
+
+    There are several ways to discover questions:
+
+    <CardGroup cols={2}>
+      <Card title="Question Discovery" icon="compass">
+        Navigate to **Questions** in the main menu to browse all open questions by category, including AI, Politics, Science, Economics, and more.
+      </Card>
+
+      <Card title="Home Feed" icon="house">
+        Your home page shows featured questions, trending forecasts, and personalized recommendations based on your interests.
+      </Card>
+
+      <Card title="Tournaments" icon="trophy">
+        Join competitive tournaments with specific themes and time frames. Great for focused forecasting challenges.
+      </Card>
+
+      <Card title="Projects" icon="folder">
+        Explore curated collections of questions organized by topic, organization, or research area.
+      </Card>
+    </CardGroup>
+
+    ### Understanding question status
+
+    Questions on Metaculus have different statuses:
+
+    - **Upcoming**: Not yet open for forecasting
+    - **Open**: Currently accepting forecasts
+    - **Closed**: No longer accepting new forecasts, awaiting resolution
+    - **Resolved**: The outcome is known and forecasts have been scored
+
+    <Note>
+      Focus on **Open** questions when you're starting out. You can learn from resolved questions to improve your forecasting skills.
+    </Note>
+  </Step>
+
+  <Step title="Make your first binary prediction">
+    Binary questions are the simplest type—they resolve to either "Yes" or "No". Let's make your first forecast.
+
+    ### Choose a binary question
+
+    Look for questions like:
+    - "Will the S&P 500 close above 5,000 by end of 2026?"
+    - "Will a Category 5 hurricane make landfall in the US in 2026?"
+    - "Will humans land on Mars by 2030?"
+
+    ### Read the question carefully
+
+    Before forecasting, review:
+
+    1. **Title**: The core question being asked
+    2. **Description**: Background context and details
+    3. **Resolution criteria**: Exact conditions that determine Yes/No
+    4. **Fine print**: Edge cases and clarifications
+    5. **Key dates**:
+       - Open time: When forecasting begins
+       - Close time: Deadline for forecasts
+       - Resolve time: Expected resolution date
+
+    <Warning>
+      Always read the resolution criteria carefully! A question about "Will X happen by date Y?" is very different from "Will X happen in year Y?"
+    </Warning>
+
+    ### Submit your forecast
+
+    <Steps>
+      <Step title="Enter your probability">
+        Binary forecasts are expressed as probabilities between 0% and 100%:
+        
+        - **0%**: You're certain it won't happen
+        - **50%**: Completely uncertain (coin flip)
+        - **100%**: You're certain it will happen
+        
+        Move the slider or type a number to set your forecast. Most good forecasts fall between 10% and 90%—extreme confidence (0-5% or 95-100%) should be rare.
+      </Step>
+
+      <Step title="Add reasoning (optional)">
+        You can explain your forecast in a comment. This helps you and others understand your reasoning, and you can refer back to it later.
+        
+        ```typescript Example from binary_question_prediction.tsx
+        // The BinaryQuestionPrediction component handles the prediction interface
+        // Located at: front_end/src/app/(main)/questions/[id]/components/
+        //   question_view/consumer_question_view/prediction/
+        //   single_question_prediction/binary_question_prediction.tsx
+        
+        <PredictionBinaryInfo
+          showMyPrediction
+          question={question}
+          canPredict={canPredict}
+          size="lg"
+          cpMovementVariant="chip"
+        />
+        ```
+      </Step>
+
+      <Step title="Submit">
+        Click **Submit Forecast** to save your prediction. Your forecast is now recorded with a timestamp and will be scored when the question resolves.
+      </Step>
+    </Steps>
+
+    ### Understanding the community prediction
+
+    After submitting, you'll see the **Community Prediction (CP)**—an aggregated forecast from all forecasters. On some questions, the CP may be hidden until a reveal time to prevent anchoring bias.
+
+    <Tip>
+      Don't just copy the community prediction! Independent thinking leads to better aggregate forecasts and helps you develop your own forecasting skills.
+    </Tip>
+
+    ### Update your forecast
+
+    As new information becomes available, you can update your forecast:
+
+    1. Return to the question page
+    2. Enter your new probability
+    3. Submit the update
+
+    Your forecast history is preserved, and your score will be based on the time-weighted average of all your predictions.
+
+    ```typescript Forecast data structure
+    // From questions/models.py:609
+    {
+      "start_time": "2026-03-04T10:30:00Z",  // When this forecast becomes active
+      "end_time": null,  // null if this is your latest forecast
+      "probability_yes": 0.73,  // Your probability estimate (0-1)
+      "source": "ui",  // How the forecast was made (ui, api, automatic)
+      "author_id": 12345,
+      "question_id": 67890
+    }
+    ```
+  </Step>
+
+  <Step title="View your forecast history">
+    Track your predictions and see how you're performing.
+
+    ### Access your profile
+
+    1. Click on your **username** in the top right corner
+    2. Select **Profile** from the dropdown menu
+
+    Your profile shows:
+
+    <CardGroup cols={2}>
+      <Card title="Overview" icon="chart-line">
+        Summary of your forecasting activity including total predictions, questions forecasted, and current streak.
+      </Card>
+
+      <Card title="Track Record" icon="clipboard-check">
+        Detailed performance metrics showing your accuracy across different question types and topics.
+      </Card>
+
+      <Card title="Questions" icon="circle-question">
+        All questions you've forecasted on, with your predictions and their current status.
+      </Card>
+
+      <Card title="Comments" icon="comments">
+        Your rationales and discussions on various questions.
+      </Card>
+    </CardGroup>
+
+    ### Understanding your track record
+
+    Navigate to the **Track Record** tab to see:
+
+    - **Peer score**: How accurate you are compared to other forecasters
+    - **Baseline score**: How much better you are than a simple baseline
+    - **Calibration**: How well-calibrated your probabilities are
+    - **Coverage**: Number of questions you've forecasted on
+
+    <Note>
+      Scores are calculated after questions resolve. It takes time to build a track record, so don't worry if you don't see scores immediately!
+    </Note>
+
+    ### View individual forecasts
+
+    From your profile, click on any question to see:
+
+    - Your prediction timeline showing all updates
+    - The community prediction over time
+    - Your score (if the question is resolved)
+    - Movement since your last forecast
+
+    ```typescript Track record structure
+    // User profiles contain forecast performance data
+    // Located at: front_end/src/app/(main)/accounts/profile/[id]/track-record/
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    // Scores are calculated using various methods defined in scoring/constants.py:
+    // - PEER: Compare against other forecasters
+    // - BASELINE: Compare against a baseline prediction
+    // - SPOT_PEER: Score at a specific point in time
+    ```
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
+Now that you've made your first forecast, here's how to continue your forecasting journey:
 
 <CardGroup cols={2}>
+  <Card title="Learn about question types" icon="shapes" href="/guides/question-types">
+    Explore binary, multiple choice, numeric, and date questions to expand your forecasting skills.
+  </Card>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+  <Card title="Understand scoring" icon="calculator" href="/features/scoring">
+    Learn how forecasts are scored and how to improve your accuracy over time.
+  </Card>
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+  <Card title="Join a tournament" icon="trophy" href="/features/tournaments">
+    Compete with other forecasters in themed competitions with prizes and recognition.
+  </Card>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+  <Card title="Use the API" icon="code" href="/api/overview">
+    Submit forecasts programmatically and build your own forecasting tools.
+  </Card>
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+  <Card title="Improve your calibration" icon="target" href="/advanced/calibration">
+    Learn techniques to make more accurate probability estimates.
+  </Card>
 
+  <Card title="Explore projects" icon="folder-tree" href="/features/projects">
+    Join specialized forecasting communities focused on specific domains.
+  </Card>
 </CardGroup>
 
+## Best practices for new forecasters
+
+<AccordionGroup>
+  <Accordion title="Start with questions you understand" icon="lightbulb">
+    Choose topics where you have some background knowledge or genuine interest. This helps you make more informed predictions and learn faster.
+  </Accordion>
+
+  <Accordion title="Read the resolution criteria carefully" icon="scale-balanced">
+    Many forecasting mistakes come from misunderstanding exactly what the question asks. The resolution criteria are the single source of truth.
+  </Accordion>
+
+  <Accordion title="Think in probabilities" icon="percent">
+    Avoid extreme predictions (0% or 100%) unless you're absolutely certain. Most real-world events have some uncertainty. Practice expressing your confidence as percentages.
+  </Accordion>
+
+  <Accordion title="Update your forecasts" icon="arrows-rotate">
+    As you learn new information, revisit your predictions and update them. Good forecasters continuously refine their views.
+  </Accordion>
+
+  <Accordion title="Document your reasoning" icon="pen-to-square">
+    Leave comments explaining your forecast. This helps you learn from your thinking later and contributes to the community discussion.
+  </Accordion>
+
+  <Accordion title="Learn from resolved questions" icon="graduation-cap">
+    Review resolved questions to see what happened and how different forecasters approached them. This is one of the best ways to improve.
+  </Accordion>
+
+  <Accordion title="Start small and build consistency" icon="chart-line">
+    Rather than making hundreds of quick forecasts, start with a few questions and update them regularly. Quality matters more than quantity.
+  </Accordion>
+</AccordionGroup>
+
+## Getting help
+
+<CardGroup cols={2}>
+  <Card title="Community forums" icon="users">
+    Join discussions with other forecasters in the comments section of questions.
+  </Card>
+
+  <Card title="Documentation" icon="book">
+    Explore our comprehensive guides on forecasting techniques, scoring algorithms, and platform features.
+  </Card>
+
+  <Card title="Support" icon="life-ring">
+    Contact support@metaculus.com for technical issues or questions about the platform.
+  </Card>
+
+  <Card title="GitHub" icon="github" href="https://github.com/Metaculus/metaculus">
+    Report bugs, suggest features, or contribute to the open-source codebase.
+  </Card>
+</CardGroup>
+
+---
+
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  **Ready to forecast?** Head to [metaculus.com](https://metaculus.com) and start making predictions. The best way to learn is by doing!
 </Note>

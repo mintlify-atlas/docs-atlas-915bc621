@@ -1,0 +1,228 @@
+---
+title: Introduction
+description: Welcome to Metaculus, the platform for forecasting and tracking predictions on future events
+mode: custom
+---
+
+<div className="relative overflow-hidden bg-gradient-to-br from-[#2c3444] via-[#1a1d27] to-[#0f1117] dark:from-[#2c3444] dark:via-[#1a1d27] dark:to-[#0f1117] py-20 lg:py-24">
+  <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Welcome to Metaculus Documentation
+        </h1>
+        <p className="mt-6 text-lg sm:text-xl text-gray-300 max-w-2xl leading-relaxed">
+          Learn how to make accurate predictions, track forecasts, and participate in tournaments on the world's leading forecasting platform.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/quickstart"
+            className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold rounded-full text-white bg-[#949c9f] hover:bg-[#7a8184] transition-colors shadow-lg"
+          >
+            Get Started
+          </a>
+          <a
+            href="/api/overview"
+            className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold rounded-full text-white border border-white/30 bg-white/10 hover:bg-white/20 transition-colors"
+          >
+            Explore API
+          </a>
+        </div>
+      </div>
+      <div className="hidden lg:block lg:col-span-5">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#949c9f]/20 to-transparent rounded-2xl blur-3xl"></div>
+          <div className="relative bg-[#1a1d27] dark:bg-[#242838] rounded-2xl border border-[#27272a] dark:border-[#27272a] p-8 shadow-2xl">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-[#949c9f]/20 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-[#949c9f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div className="text-sm font-medium text-gray-400 dark:text-gray-400">Community Forecast</div>
+                  <div className="text-2xl font-bold text-white dark:text-white">73%</div>
+                </div>
+              </div>
+              <div className="h-2 bg-[#0f1117] dark:bg-[#0f1117] rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-[#949c9f] to-[#c7c8cc]" style={{ width: '73%' }}></div>
+              </div>
+              <div className="text-xs text-gray-500 dark:text-gray-500">Based on 1,247 forecasters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Quick start</h2>
+    <p className="mt-3 text-base text-gray-600 dark:text-gray-400">Get up and running with Metaculus in minutes</p>
+  </div>
+
+  <Steps>
+    <Step title="Create your account">
+      Sign up for a free Metaculus account at [metaculus.com](https://metaculus.com). You'll be able to start making predictions immediately.
+      
+      ```bash
+      # Or authenticate via API
+      curl -X POST https://metaculus.com/api/auth/signup/ \
+        -H "Content-Type: application/json" \
+        -d '{"email": "your@email.com", "username": "yourname", "password": "secure123"}'
+      ```
+    </Step>
+
+    <Step title="Browse questions">
+      Explore open questions across various topics including technology, politics, science, and economics. Questions range from binary predictions to complex numerical forecasts.
+      
+      <Tip>Start with binary questions to familiarize yourself with the forecasting process before moving to more complex question types.</Tip>
+    </Step>
+
+    <Step title="Make your first forecast">
+      Click on a question to view details, then submit your prediction. For binary questions, enter a probability between 0% and 100%. For numeric questions, provide a probability distribution.
+      
+      <Note>Your forecasts are scored against eventual outcomes using sophisticated scoring algorithms like Peer Score and Baseline Score.</Note>
+    </Step>
+
+    <Step title="Track your performance">
+      View your track record to see how your predictions perform over time. Metaculus tracks your calibration, Brier scores, and overall ranking compared to other forecasters.
+    </Step>
+  </Steps>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Explore by topic</h2>
+    <p className="mt-3 text-base text-gray-600 dark:text-gray-400">Dive deeper into Metaculus features and capabilities</p>
+  </div>
+
+  <CardGroup cols={3}>
+    <Card title="Questions" icon="circle-question" href="/features/questions">
+      Learn about the different types of questions and how they're structured
+    </Card>
+    <Card title="Forecasting" icon="chart-line" href="/features/forecasting">
+      Master the art of making accurate predictions on Metaculus
+    </Card>
+    <Card title="Scoring" icon="trophy" href="/features/scoring">
+      Understand how your forecasts are evaluated and scored
+    </Card>
+    <Card title="Tournaments" icon="flag" href="/features/tournaments">
+      Compete in forecasting tournaments for prizes and recognition
+    </Card>
+    <Card title="Projects" icon="folder" href="/features/projects">
+      Organize questions into thematic projects and communities
+    </Card>
+    <Card title="Leaderboards" icon="ranking-star" href="/features/leaderboards">
+      Track your ranking and compare performance with other forecasters
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">User guides</h2>
+    <p className="mt-3 text-base text-gray-600 dark:text-gray-400">Step-by-step guides for common tasks</p>
+  </div>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <a href="/guides/making-predictions" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#949c9f] dark:hover:border-[#949c9f] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Making predictions</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Learn how to submit forecasts for different question types</p>
+        <div className="flex items-center text-sm font-medium text-[#949c9f] group-hover:text-[#7a8184]">
+          Read guide
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="/guides/question-types" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#949c9f] dark:hover:border-[#949c9f] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Question types</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Understand binary, numeric, date, and multiple choice questions</p>
+        <div className="flex items-center text-sm font-medium text-[#949c9f] group-hover:text-[#7a8184]">
+          Read guide
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="/guides/aggregation-methods" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#949c9f] dark:hover:border-[#949c9f] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Aggregation methods</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">How Metaculus combines individual forecasts into aggregate predictions</p>
+        <div className="flex items-center text-sm font-medium text-[#949c9f] group-hover:text-[#7a8184]">
+          Read guide
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <a href="/guides/track-record" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#949c9f] dark:hover:border-[#949c9f] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Track record</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Monitor your forecasting performance and calibration over time</p>
+        <div className="flex items-center text-sm font-medium text-[#949c9f] group-hover:text-[#7a8184]">
+          Read guide
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white">API & integrations</h2>
+    <p className="mt-3 text-base text-gray-600 dark:text-gray-400">Build applications with the Metaculus API</p>
+  </div>
+
+  <CardGroup cols={2}>
+    <Card title="API overview" icon="code" href="/api/overview">
+      Get started with the Metaculus REST API
+    </Card>
+    <Card title="Authentication" icon="key" href="/api/authentication">
+      Learn how to authenticate API requests with tokens
+    </Card>
+    <Card title="Make a forecast" icon="chart-simple" href="/api/examples/making-forecasts">
+      Submit predictions programmatically via the API
+    </Card>
+    <Card title="Fetch questions" icon="download" href="/api/examples/fetching-questions">
+      Query and retrieve question data using the API
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-20 mb-16 max-w-5xl mx-auto px-6">
+  <div className="rounded-2xl border border-gray-200 dark:border-[#27272a] bg-gradient-to-br from-gray-50 to-white dark:from-[#1a1d27] dark:to-[#242838] p-8 sm:p-12 text-center">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Ready to start forecasting?</h2>
+    <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+      Join thousands of forecasters making accurate predictions about the future. Create your account and make your first prediction today.
+    </p>
+    <div className="flex flex-wrap justify-center gap-4">
+      <a
+        href="/quickstart"
+        className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-full text-white bg-[#949c9f] hover:bg-[#7a8184] transition-colors shadow-lg"
+      >
+        Get Started Now
+      </a>
+      <a
+        href="https://github.com/Metaculus/metaculus"
+        className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-full text-gray-900 dark:text-white border border-gray-300 dark:border-[#27272a] bg-white dark:bg-[#1a1d27] hover:bg-gray-50 dark:hover:bg-[#242838] transition-colors"
+      >
+        View on GitHub
+      </a>
+    </div>
+  </div>
+</div>
