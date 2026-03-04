@@ -211,6 +211,33 @@ For production applications, consider rotating your API tokens periodically:
 2. Update your application to use the new token
 3. Revoke the old token once migration is complete
 
+You can also rotate your API token programmatically using the API:
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST "https://www.metaculus.com/api/auth/api-key/rotate/" \
+  -H "Authorization: Token YOUR_CURRENT_TOKEN"
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    'https://www.metaculus.com/api/auth/api-key/rotate/',
+    headers={'Authorization': f'Token {current_token}'}
+)
+
+new_token = response.json()['token']
+print(f"New token: {new_token}")
+```
+
+</CodeGroup>
+
+<Warning>
+After rotating your token, your old token will be immediately invalidated. Make sure to update your application with the new token before the rotation completes.
+</Warning>
+
 ### Limit Token Exposure
 
 - Don't log tokens in application logs
